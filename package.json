@@ -20,7 +20,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@tanstack/react-query": "5.108.5",
+    "@tanstack/react-query": "5.108.6",
     "maplibre-gl": "6.21.0",
     "motion": "15.0.1",
     "mqtt": "5.17.0",
