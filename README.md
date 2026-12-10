@@ -2,26 +2,21 @@
 
 Real-time public transport vehicle tracker. Track buses, trams, metros, trains, and ferries live on the map.
 
-**Live:** https://busmap.netlify.app
+**Live:** https://busmap.fruitiex.org
 
 ![Screenshot](screenshot.png)
 
-## Features
-
-- 🚌 **Real-time vehicle tracking** - See vehicles move on the map in real-time via HSL's MQTT feed
-- ⭐ **Saved routes mode** - Track your favorite routes and they'll load automatically when you open the app
-- 📍 **Nearby mode** - Discover all vehicles in your current area
-- 🗺️ **Smooth WebGL map** - Powered by MapLibre GL JS for 60fps animations
-- 📱 **Mobile-first PWA** - Install as an app on your phone
-- 🌙 **Dark mode** - Automatic or manual theme switching
-- ⚡ **Fast startup** - Cached routes load instantly
+Vehicle positions come straight from HSL's public MQTT feed; routes, stops and
+departures from the Digitransit GraphQL API. Saved routes load when the app
+opens, nearby mode shows every vehicle around you, and the app installs as a
+PWA.
 
 ## Setup
 
 ### Prerequisites
 
 1. Register for a Digitransit API key at https://portal-api.digitransit.fi/
-2. Node.js 18+ installed
+2. Node.js 26
 
 ### Development
 
@@ -44,15 +39,22 @@ npm run build
 npm run preview
 ```
 
+### Tests and deployment
+
+`npm run ci:build` lints, typechecks and builds; `npm test` runs the unit and
+Playwright browser tests (see [tests/README.md](tests/README.md)). The
+`Dockerfile` builds an nginx image serving the production bundle; CI publishes
+it on pushes to `master`.
+
 ## Technology Stack
 
-- **Frontend:** React 18, TypeScript
+- **Frontend:** React 19, TypeScript
 - **Build:** Vite
 - **Maps:** MapLibre GL JS + react-map-gl
 - **Styling:** Tailwind CSS
 - **State:** Zustand
 - **Data fetching:** TanStack React Query
-- **Animations:** Framer Motion
+- **Animations:** Motion
 - **Real-time:** MQTT.js (HSL HFP feed)
 - **API:** Digitransit GraphQL API
 - **PWA:** Workbox via vite-plugin-pwa
