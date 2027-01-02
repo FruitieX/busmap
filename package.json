@@ -20,7 +20,7 @@
   "dependencies": {
     "@tanstack/react-query": "5.109.0",
     "maplibre-gl": "6.23.1",
-    "motion": "15.0.3",
+    "motion": "15.0.4",
     "mqtt": "5.18.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
